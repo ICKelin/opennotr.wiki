@@ -19,7 +19,7 @@
 - 域名
 
 ## 安装服务端程序opennotrd
-opennotrd依赖的组件比较多，建议使用docker进行安装，本文档也只会阐述使用docker安装opennotrd的步骤。
+服务端程序需要在公有云服务器上安装，opennotrd依赖的组件比较多，建议使用docker进行安装，本文档也只会阐述使用docker安装opennotrd的步骤。
 
 - 安装docker，可以参考: [Get Docker](https://docs.docker.com/engine/install/)
 - 创建配置文件目录
@@ -98,7 +98,35 @@ plugin:
 然后使用`docker ps|grep opennotr`确认容器是否启动，如果未启动，可以[联系作者](#关于作者)或者[提交issues](https://github.com/ICKelin/opennotr/issues)
 
 ## 安装客户端程序opennotr
+客户端程序opennotr需要安装在内网当中，在本文档当中，会穿透内网的`tcp`，`udp`，`http`服务作为测试，因此会有这三项配置，下面为配置文件
+
+```yaml
+serverAddr: "demo.notr.tech:10100"
+key: "client server exchange key"
+forwards:
+  - protocol: tcp
+    ports:
+      2221: 2222
+  
+  - protocol: udp
+    ports:
+      531: 9095
+  
+  - protocol: http
+    ports:
+      0: 8080
+```
+
+- `serverAddr`指定服务端程序监听的ip/域名和端口
+- `key`指定客户端与服务端认证的token，双方一致才能连接成功
+- `forwards`配置转发信息，其中`protocol`对应的opennotrd**插件名称**，大部分情况下，插件名称和`protocol`是相等的，不排除后续可能会有修改；`ports`对应的转发端口信息，key为opennotrd监听的端口，value为本机监听的端口。对于http而言，端口固定为80，不支持自定义端口。
+
+配置完成之后，可以启动opennotr客户端程序
+
+`./opennotr -conf config.yaml`
 
 ## 功能验证
+
+首先验证http穿透，本说明当中，http穿透的内网端口为8080，使用python启动一个简单的http服务，然后通过curl命令调用.
 
 ## 扩展阅读
