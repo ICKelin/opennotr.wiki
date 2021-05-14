@@ -93,7 +93,7 @@ plugin:
 
 接下来可以通过一条docker语句，创建并启动容器。
 
-`docker run --privileged --net=host -v /opt/logs/opennotr:/opt/resty-upstream/logs -v /opt/data/opennotrd:/opt/conf -d opennotrd`
+`docker run --privileged --net=host -v /opt/logs/opennotr:/opt/resty-upstream/logs -v /opt/data/opennotrd:/opt/conf -d ickelin/opennotr:v1.0.4`
 
 然后使用`docker ps|grep opennotr`确认容器是否启动，如果未启动，可以[联系作者](#关于作者)或者[提交issues](https://github.com/ICKelin/opennotr/issues)
 
@@ -103,10 +103,11 @@ plugin:
 ```yaml
 serverAddr: "demo.notr.tech:10100"
 key: "client server exchange key"
+domain: "opennotrd的公网IP"
 forwards:
   - protocol: tcp
     ports:
-      2221: 2222
+      10105: 2222
   
   - protocol: udp
     ports:
@@ -118,6 +119,7 @@ forwards:
 ```
 
 - `serverAddr`指定服务端程序监听的ip/域名和端口
+- `domain`指定客户端对应的公网ip，也可以使用已经解析为该公网ip的域名
 - `key`指定客户端与服务端认证的token，双方一致才能连接成功
 - `forwards`配置转发信息，其中`protocol`对应的opennotrd**插件名称**，大部分情况下，插件名称和`protocol`是相等的，不排除后续可能会有修改；`ports`对应的转发端口信息，key为opennotrd监听的端口，value为本机监听的端口。对于http而言，端口固定为80，不支持自定义端口。
 
@@ -129,4 +131,11 @@ forwards:
 
 首先验证http穿透，本说明当中，http穿透的内网端口为8080，使用python启动一个简单的http服务，然后通过curl命令调用.
 
+![](https://github.com/ICKelin/opennotr/blob/master/doc/assets/httpdemo.jpg)
+
+接下来验证tcp穿透，tcp穿透的代码在测试目录下，这项测试创建一个tcp的echo服务进行验证
+![](https://github.com/ICKelin/opennotr/blob/master/doc/assets/tcpdemo.jpg)
+
+udp测试类似
+![](https://github.com/ICKelin/opennotr/blob/master/doc/assets/udpdemo.jpg)
 ## 扩展阅读
