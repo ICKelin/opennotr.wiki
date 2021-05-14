@@ -19,6 +19,8 @@
 
 - 域名
 
+[返回目录](#目录)
+
 ## 安装服务端程序opennotrd
 服务端程序需要在公有云服务器上安装，opennotrd依赖的组件比较多，建议使用docker进行安装，本文档也只会阐述使用docker安装opennotrd的步骤。
 
@@ -112,7 +114,7 @@ forwards:
   
   - protocol: udp
     ports:
-      531: 9095
+      10106: 9095
   
   - protocol: http
     ports:
@@ -128,6 +130,8 @@ forwards:
 
 `./opennotr -conf config.yaml`
 
+[返回目录](#目录)
+
 ## 功能验证
 
 首先验证http穿透，本说明当中，http穿透的内网端口为8080，使用python启动一个简单的http服务，然后通过curl命令调用.
@@ -140,6 +144,7 @@ forwards:
 udp测试类似
 ![](https://github.com/ICKelin/opennotr/blob/master/doc/assets/udpdemo.jpg)
 
+[返回目录](#目录)
 
 ## 关于作者
 一个爱好编程的人，网名叫ICKelin。对于以下任何问题，包括
