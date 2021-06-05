@@ -103,6 +103,8 @@ forwards:
 
 上述配置中指定了客户端和服务端的token，该token值每隔一段时间就会发生改变，因此如果需要持续使用，请扫码关注公众号，当token发生改变时会通过该公众号发布消息通知。
 
+我们也提供收费服务，可以访问[notr内网穿透](http://www.notr.tech)注册使用，收费版相比较开源版本而言，使用上更加简单，不需要任何配置文件，只需要一行命令即可。
+
 ![qrcode](https://github.com/ICKelin/opennotr/raw/master/doc/assets/qrcode.jpg)
 
 
