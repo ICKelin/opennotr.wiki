@@ -102,6 +102,7 @@ forwards:
 ## 更新token
 
 上述配置中指定了客户端和服务端的token，该token值每隔一段时间就会发生改变，因此如果需要持续使用，请扫码关注公众号，当token发生改变时会通过该公众号发布消息通知。
+
 ![qrcode](https://github.com/ICKelin/opennotr/raw/master/doc/assets/qrcode.jpg)
 
 
